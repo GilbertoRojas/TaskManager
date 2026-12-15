@@ -48,8 +48,8 @@ def create_app(db_path=None):
         return jsonify({"estado": "ok", "servicio": "TaskManager"})
 
     def validar(datos, parcial=False):
-#        nombre = (datos.get("nombre") or "").strip()
- #       if not parcial and not nombre:
+        nombre = (datos.get("nombre") or "").strip()
+        if not parcial and not nombre:
             return "El nombre de la tarea es obligatorio"
         if parcial and "nombre" in datos and not nombre:
             return "El nombre de la tarea es obligatorio"
